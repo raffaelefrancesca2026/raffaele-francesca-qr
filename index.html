@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raffaele & Francesca</title>
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --card: rgba(255, 255, 255, 0.78);
+      --text: #3f352e;
+      --muted: #7a6a5f;
+      --line: rgba(63, 53, 46, 0.12);
+      --accent: #b08a6a;
+      --accent-dark: #8c6b50;
+      --shadow: 0 20px 50px rgba(63, 53, 46, 0.10);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Georgia", "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(176, 138, 106, 0.12), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(140, 107, 80, 0.10), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 52px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(176, 138, 106, 0.14);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card::before {
+      top: -90px;
+      left: -70px;
+    }
+
+    .card::after {
+      bottom: -100px;
+      right: -60px;
+    }
+
+    .eyebrow {
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      max-width: 560px;
+      margin: 24px auto 0;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .divider {
+      width: 96px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      margin: 34px auto;
+    }
+
+    .iban-box {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 22px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .holder {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .iban {
+      font-family: "Courier New", monospace;
+      font-size: clamp(1rem, 2.7vw, 1.35rem);
+      line-height: 1.7;
+      word-break: break-word;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(176, 138, 106, 0.08);
+      border: 1px solid rgba(176, 138, 106, 0.14);
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(176, 138, 106, 0.28);
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      min-height: 1.3em;
+    }
+
+    .footer {
+      margin-top: 34px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 40px 20px;
+      }
+
+      .subtitle,
+      .footer,
+      .holder {
+        font-size: 1rem;
+      }
+
+      .iban-box {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">24 luglio 2026 • Il nostro giorno speciale</div>
+    <h1>Raffaele &amp; Francesca</h1>
+
+    <p class="subtitle">
+      La vostra presenza sarà per noi il regalo più bello. Per chi desidera contribuire
+      al nostro futuro insieme, abbiamo pensato a un modo semplice e discreto per farlo.
+    </p>
+
+    <div class="divider"></div>
+
+    <section class="iban-box">
+      <div class="label">Intestatari</div>
+      <div class="holder">Raffaele Drago e Francesca Camporeale</div>
+
+      <div class="label">IBAN</div>
+      <div class="iban" id="iban">IT79X0200841562000430761719</div>
+
+      <div class="actions">
+        <button id="copyButton" type="button">Copia IBAN</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <p class="footer">
+      Grazie di cuore per il vostro affetto e per essere parte di questo momento così importante.
+    </p>
+  </main>
+
+  <script>
+    const iban = "IT79X0200841562000430761719";
+    const button = document.getElementById("copyButton");
+    const feedback = document.getElementById("feedback");
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(iban);
+        feedback.textContent = "IBAN copiato con successo.";
+      } catch (error) {
+        feedback.textContent = "Copia non riuscita. Puoi selezionare l'IBAN manualmente.";
+      }
+    });
+  </script>
+</body>
+</html>
